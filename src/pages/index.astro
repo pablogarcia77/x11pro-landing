@@ -1,0 +1,190 @@
+---
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'contacto@x11pro.net';
+const contactHref = `mailto:${contactEmail}?subject=${encodeURIComponent('Quiero conocer X11PRO')}`;
+const title = 'X11PRO | Tu liga, en otra liga';
+const description = 'X11PRO: gestioná tu liga y mostrala al mundo. Fixture, equipos, resultados, posiciones y una página pública para cada torneo.';
+
+const features = [
+  { number: '01', icon: '▦', title: 'Torneos y fixture', text: 'Organizá categorías, fechas, horarios y canchas. Generá el fixture y mantené la competencia en movimiento.' },
+  { number: '02', icon: '◎', title: 'Tu liga para compartir', text: 'Una página pública con equipos, partidos, tabla de posiciones, goleadores y resultados para seguir cada fecha.' },
+  { number: '03', icon: '▣', title: 'Equipos y jugadores', text: 'Gestioná planteles, delegados y carnets digitales con control de acceso por QR.' },
+  { number: '04', icon: '↗', title: 'Recaudación ordenada', text: 'Administrá cargos de cancha, árbitros y sanciones, con cobros integrados a Mercado Pago.' }
+];
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080809" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://www.x11pro.net/" />
+    <link rel="canonical" href="https://www.x11pro.net/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <style is:global>
+      :root { color-scheme: dark; --ink: #080809; --panel: #171719; --red: #ff533e; --red-deep: #db3628; --chalk: #fff; --soft: #e8e8e8; --muted: #b7b7ba; --line: rgba(255,255,255,.16); --display: "Avenir Next Condensed", "DIN Condensed", "Bahnschrift Condensed", "Arial Narrow", Impact, sans-serif; --body: "Aptos", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+      body { margin: 0; background: var(--ink); color: var(--chalk); font: 400 16px/1.55 var(--body); }
+      a { color: inherit; text-decoration: none; }
+      a:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
+      ::selection { background: var(--red); color: var(--ink); }
+      .wrap { width: min(100% - 40px, 1200px); margin-inline: auto; }
+      .skip { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: .6rem 1rem; background: var(--red); color: var(--ink); }
+      .skip:focus { top: 1rem; }
+      .site-header { position: relative; z-index: 5; border-bottom: 1px solid rgba(255,255,255,.1); background: rgba(8,8,9,.85); }
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 92px; }
+      .brand { display: inline-flex; align-items: center; flex: none; }
+      .brand img { display: block; width: 168px; height: auto; }
+      .nav-links { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.7rem); }
+      .nav-links a { font-size: .83rem; font-weight: 700; color: var(--soft); transition: color .2s; }
+      .nav-links a:hover, .footer-links a:hover { color: var(--red); }
+      .button { display: inline-flex; align-items: center; justify-content: center; gap: .85rem; min-height: 52px; padding: .85rem 1.4rem; border: 1px solid transparent; border-radius: 5px; background: var(--red-deep); color: var(--chalk); font-size: .86rem; font-weight: 850; letter-spacing: .01em; transition: transform .2s, background .2s, border-color .2s; }
+      .button:hover { transform: translateY(-2px); background: #f34734; }
+      .button span { font-size: 1.2rem; line-height: 1; }
+      .button-outline { border-color: rgba(255,255,255,.36); color: var(--chalk); background: rgba(8,8,9,.45); }
+      .button-outline:hover { background: var(--panel); border-color: var(--red); }
+      .nav-cta { min-height: 40px; padding: .55rem 1rem; }
+      .hero { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse 60% 72% at 76% 44%, rgba(140,36,24,.24), transparent 80%), linear-gradient(100deg, #080809 26%, #160f0f 100%); }
+      .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(90deg, transparent, #000 40%); }
+      .hero::after { content: ""; position: absolute; z-index: -1; width: 680px; height: 680px; right: -230px; top: -320px; border: 1px solid rgba(255,83,62,.2); border-radius: 50%; box-shadow: 0 0 0 100px rgba(255,83,62,.025), 0 0 0 200px rgba(255,83,62,.02); }
+      .hero-grid { display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); min-height: 650px; padding-block: 84px 100px; }
+      .eyebrow { display: inline-flex; align-items: center; gap: .65rem; color: var(--red); font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+      .eyebrow::before { content: ""; width: 19px; height: 2px; background: currentColor; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1, h2, .statement { font-family: var(--display); font-stretch: condensed; text-transform: uppercase; }
+      h1 { max-width: 750px; margin: 1.3rem 0 1.3rem; font-size: clamp(4.4rem, 7.7vw, 8.1rem); font-weight: 900; line-height: .88; letter-spacing: -.055em; }
+      h1 em, h2 em, .statement em { color: var(--red); font-style: normal; }
+      .hero-copy > p { max-width: 495px; margin-bottom: 2rem; color: var(--soft); font-size: clamp(1rem, 1.5vw, 1.16rem); line-height: 1.65; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+      .hero-note { display: flex; align-items: center; gap: .55rem; margin-top: 2.2rem; color: var(--muted); font-size: .77rem; }
+      .hero-note i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); }
+      .hero-visual { position: relative; width: 100%; max-width: 555px; margin-left: auto; padding: 24px 0 30px; }
+      .visual-glow { position: absolute; inset: 6% 2%; border-radius: 50%; background: #b82731; filter: blur(85px); opacity: .22; }
+      .league-preview { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.24); border-radius: 13px; background: #090b0a; box-shadow: 0 35px 75px rgba(0,0,0,.55), 0 0 0 7px rgba(255,255,255,.025); transform: perspective(1100px) rotateY(-6deg) rotateX(3deg); }
+      .league-preview::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 38px 38px; }
+      .league-inner { position: relative; padding: 20px; }
+      .league-top { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+      .league-top small { display: block; color: var(--red); font-size: .58rem; font-weight: 900; letter-spacing: .15em; }
+      .league-top strong { display: block; margin-top: 5px; font: 900 clamp(2rem, 3.8vw, 3.1rem)/.9 var(--display); text-transform: uppercase; }
+      .league-top span { border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; color: var(--soft); font-size: .6rem; white-space: nowrap; }
+      .league-top p { margin: 6px 0 0; color: var(--muted); font-size: .65rem; }
+      .match-poster { position: relative; padding: 14px 18px 20px; border: 1px solid rgba(255,83,62,.4); border-radius: 8px; background: radial-gradient(circle at 50% 35%, #3d2623, transparent 55%), linear-gradient(115deg,#230d0a,#0c0b0a 75%); text-align: center; }
+      .match-poster > small { color: var(--soft); font: 800 .6rem/1.3 ui-monospace, monospace; letter-spacing: .12em; }
+      .match-teams { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 12px; }
+      .team { min-width: 0; display: grid; justify-items: center; gap: 8px; }
+      .team-badge { display: grid; place-items: center; width: 50px; height: 50px; border: 2px solid rgba(255,255,255,.65); border-radius: 50%; background: #19191b; color: var(--chalk); font: 900 1.2rem var(--display); }
+      .team-badge--red { border-color: var(--red); color: var(--red); background: #240f0c; }
+      .team strong { font: 900 clamp(.88rem,1.5vw,1.2rem)/1 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+      .versus { color: var(--chalk); font: 900 2.9rem/1 var(--display); }
+      .league-bottom { display: grid; grid-template-columns: .75fr 1.25fr; gap: 9px; margin-top: 10px; }
+      .league-panel { min-width: 0; padding: 11px; border: 1px solid var(--line); border-radius: 5px; background: #151817; }
+      .league-panel > strong { display: block; margin-bottom: 10px; font: 900 .76rem var(--display); text-transform: uppercase; }
+      .team-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+      .team-pills span { padding: 5px 7px; border: 1px solid var(--line); border-radius: 4px; color: var(--soft); font-size: .55rem; }
+      .ranking-row { display: grid; grid-template-columns: 15px 1fr 23px; gap: 7px; padding: 5px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .58rem; }
+      .ranking-row b { color: var(--red); }
+      .ranking-row strong { color: var(--chalk); text-align: right; }
+      .visual-label { position: absolute; bottom: 0; right: 2px; color: var(--muted); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; }
+      .float-chip { position: absolute; z-index: 1; right: -20px; top: 1px; display: flex; align-items: center; gap: .5rem; padding: 10px 14px; border: 1px solid rgba(255,83,62,.36); border-radius: 5px; background: #2b161a; box-shadow: 0 15px 32px #0007; color: var(--soft); font-size: .68rem; font-weight: 700; }
+      .float-chip b { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+      .ticker { border-block: 1px solid rgba(255,83,62,.24); background: #191113; }
+      .ticker-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 19px; }
+      .ticker strong { color: var(--red); font: 900 1rem var(--display); letter-spacing: .05em; }
+      .ticker span { color: var(--soft); font-size: .72rem; font-weight: 750; letter-spacing: .11em; text-align: center; text-transform: uppercase; }
+      .ticker i { width: 4px; height: 4px; border-radius: 50%; background: var(--red); flex: none; }
+      .section { padding-block: clamp(76px, 10vw, 130px); }
+      .section-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 45px; }
+      .section-head h2, .story h2, .final h2 { max-width: 680px; margin: 1rem 0 0; font-size: clamp(3.2rem, 6vw, 6rem); line-height: .94; letter-spacing: -.05em; }
+      .section-head > p { max-width: 300px; margin: 0 0 5px; color: var(--muted); font-size: .9rem; }
+      .features { background: linear-gradient(#080809, #111113); }
+      .feature-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+      .feature { display: flex; flex-direction: column; min-height: 300px; padding: 25px; border: 1px solid var(--line); border-radius: 6px; background: #19191b; transition: border-color .2s, transform .2s; }
+      .feature:hover { border-color: rgba(255,83,62,.55); transform: translateY(-4px); }
+      .feature-top { display: flex; align-items: center; justify-content: space-between; }
+      .feature-top span { color: var(--red); font: 800 .68rem var(--body); }
+      .feature-top b { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid rgba(255,83,62,.25); border-radius: 5px; color: var(--red); font-size: 1.5rem; font-weight: 400; }
+      .feature h3 { margin: auto 0 9px; font: 900 1.65rem/1 var(--display); text-transform: uppercase; letter-spacing: -.025em; }
+      .feature p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+      .story { position: relative; overflow: hidden; background: #191214; }
+      .story::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 85% 45%, rgba(255,83,62,.14), transparent 47%); }
+      .story-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(3rem, 8vw, 8rem); }
+      .story h2 { margin-bottom: 22px; }
+      .story-copy > p { max-width: 450px; color: var(--soft); line-height: 1.7; }
+      .story-link { display: inline-block; margin-top: 1rem; padding-bottom: .35rem; border-bottom: 1px solid var(--red); color: var(--red); font-size: .86rem; font-weight: 800; }
+      .pitch-card { position: relative; min-height: 445px; display: grid; place-items: center; padding: 35px; border: 1px solid rgba(255,255,255,.19); border-radius: 8px; background: repeating-linear-gradient(90deg,#19191b 0 70px,#232326 70px 140px); box-shadow: inset 0 0 110px rgba(0,0,0,.6), 0 30px 60px #0005; }
+      .pitch-lines { position: absolute; inset: 32px; border: 2px solid rgba(255,255,255,.33); }
+      .pitch-lines::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.33); }
+      .pitch-lines::after { content: ""; position: absolute; left: 50%; top: 50%; width: 105px; height: 105px; border: 2px solid rgba(255,255,255,.33); border-radius: 50%; transform: translate(-50%, -50%); }
+      .pitch-message { position: relative; width: min(100%, 330px); padding: 30px; border: 1px solid rgba(255,83,62,.4); border-radius: 7px; background: rgba(12,12,14,.93); box-shadow: 0 20px 50px #0008; }
+      .pitch-message small { color: var(--red); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      .pitch-message strong { display: block; margin: 10px 0; font: 900 2.5rem/.95 var(--display); text-transform: uppercase; }
+      .pitch-message p { margin: 0; color: var(--muted); font-size: .83rem; }
+      .audience { border-top: 1px solid var(--line); }
+      .audience-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 42px; }
+      .audience-item { padding-top: 20px; border-top: 2px solid var(--red); }
+      .audience-item span { color: var(--red); font: 900 2.2rem var(--display); }
+      .audience-item h3 { margin: 10px 0 6px; font: 900 1.6rem var(--display); text-transform: uppercase; }
+      .audience-item p { max-width: 300px; margin: 0; color: var(--muted); font-size: .88rem; }
+      .final { position: relative; overflow: hidden; padding-block: clamp(75px, 10vw, 120px); border-block: 1px solid var(--line); background: radial-gradient(ellipse at 50% 120%, rgba(180,27,38,.36), transparent 60%), #151113; text-align: center; }
+      .final-logo { display: block; width: min(280px, 75vw); height: auto; margin: 0 auto 18px; }
+      .final .eyebrow { justify-content: center; }
+      .final h2 { max-width: 850px; margin: 20px auto; }
+      .final p { max-width: 530px; margin: 0 auto 30px; color: var(--soft); }
+      footer { padding-block: 35px; }
+      .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+      .footer-inner p { margin: 9px 0 0; color: var(--muted); font-size: .72rem; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; color: var(--soft); font-size: .76rem; }
+      @media (max-width: 1000px) { .hero-grid { grid-template-columns: 1fr 1fr; gap: 1rem; } h1 { font-size: clamp(4rem, 8vw, 6rem); } .feature-grid { grid-template-columns: repeat(2,1fr); } .feature { min-height: 250px; } .float-chip { right: 0; } }
+      @media (max-width: 720px) { .wrap { width: min(100% - 32px, 540px); } .nav { flex-wrap: wrap; gap: 12px; padding-block: 10px; min-height: auto; } .nav-links { order: 3; width: 100%; justify-content: space-between; gap: .5rem; padding-top: 10px; border-top: 1px solid var(--line); } .nav-links a { font-size: .75rem; } .nav-cta { padding-inline: .85rem; } .hero-grid { grid-template-columns: 1fr; min-height: 0; padding-block: 78px 70px; gap: 2rem; } h1 { font-size: clamp(4.1rem, 15vw, 6.5rem); } .hero-visual { margin: auto; } .section-head { display: block; } .section-head > p { margin-top: 20px; } .story-grid { grid-template-columns: 1fr; } .pitch-card { min-height: 340px; } .ticker-inner { flex-wrap: wrap; justify-content: center; } .ticker span { font-size: .65rem; } .audience-grid { grid-template-columns: 1fr; } .footer-inner { align-items: start; flex-direction: column; } }
+      @media (max-width: 420px) { .brand img { width: 132px; } .nav-cta { font-size: .73rem; } .hero-actions .button { width: 100%; } .league-inner { padding: 12px; } .league-top strong { font-size: 2.2rem; } .league-top span { font-size: .5rem; } .match-poster { padding: 12px 8px; } .match-poster > small { font-size: .52rem; } .team-badge { width: 40px; height: 40px; } .versus { font-size: 2rem; } .league-bottom { gap: 5px; } .league-panel { padding: 7px; } .ranking-row { gap: 3px; font-size: .5rem; } .feature-grid { grid-template-columns: 1fr; } .feature { min-height: 220px; } .ticker i:nth-of-type(2) { display: none; } }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .feature { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="#inicio" aria-label="X11pro.net, ir al inicio"><img src="/logo-x11pro.svg" width="168" height="67" alt="X11pro.net · Gestión de ligas" /></a>
+        <nav class="nav-links" aria-label="Navegación principal"><a href="#plataforma">La plataforma</a><a href="#como-funciona">Cómo funciona</a><a href="#para-quien">Para quién</a></nav>
+        <a class="button nav-cta" href={contactHref}>Hablemos <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main id="contenido">
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Gestión de ligas + página pública</span>
+            <h1 id="hero-title">TU LIGA<br />TIENE <em>SU</em><br /> LUGAR.</h1>
+            <p>Organizá el torneo detrás de escena y mostrá lo que pasa en la cancha. Equipos, partidos, tabla de posiciones y mucho más, en una página que se siente tuya.</p>
+            <div class="hero-actions"><a class="button" href={contactHref}>Conocé X11PRO <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#plataforma">Explorar la plataforma <span aria-hidden="true">↓</span></a></div>
+            <div class="hero-note"><i aria-hidden="true"></i> Una plataforma para toda la competencia</div>
+          </div>
+          <div class="hero-visual" aria-label="Representación ilustrativa de la página pública de Liga Los Amigos, con un partido, equipos y tabla de posiciones" role="img">
+            <div class="visual-glow"></div>
+            <div class="float-chip"><b></b> TU LIGA, A LA VISTA DE TODOS</div>
+            <div class="league-preview" aria-hidden="true">
+              <div class="league-inner">
+                <div class="league-top"><div><small>X11PRO / LIGA PÚBLICA</small><strong>Liga Los<br /> Amigos</strong><p>La CupCarp</p></div><span>6 equipos</span></div>
+                <div class="match-poster"><small>PRÓXIMO PARTIDO · FECHA Y CANCHA</small><div class="match-teams"><div class="team"><span class="team-badge">BC</span><strong>BombonCarp</strong></div><span class="versus">VS</span><div class="team"><span class="team-badge team-badge--red">SC</span><strong>SamirCarp</strong></div></div></div>
+                <div class="league-bottom"><div class="league-panel"><strong>Equipos</strong><div class="team-pills"><span>BombonCarp</span><span>GokuCarp</span><span>SamirCarp</span></div></div><div class="league-panel"><strong>Tabla de posiciones</strong><div class="ranking-row"><b>01</b><span>BombonCarp</span><strong>PTS</strong></div><div class="ranking-row"><b>02</b><span>SamirCarp</span><strong>PTS</strong></div></div></div>
+              </div>
+            </div>
+            <span class="visual-label">Representación basada en Liga Los Amigos · sin datos en tiempo real</span>
+          </div>
+        </div>
+      </section>
+      <div class="ticker" aria-label="Áreas de la plataforma"><div class="wrap ticker-inner"><strong>EL JUEGO NO PARA</strong><i aria-hidden="true"></i><span>Torneos</span><i aria-hidden="true"></i><span>Equipos</span><i aria-hidden="true"></i><span>Resultados</span><i aria-hidden="true"></i><span>Carnets</span></div></div>
+      <section class="section features" id="plataforma" aria-labelledby="platform-title"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Todo en su lugar</span><h2 id="platform-title">MENOS PLANILLAS.<br /><em>MÁS FÚTBOL.</em></h2></div><p>La organización detrás de cada gran torneo, en una sola plataforma.</p></div><div class="feature-grid">{features.map((feature) => <article class="feature"><div class="feature-top"><span>{feature.number} / 04</span><b aria-hidden="true">{feature.icon}</b></div><h3>{feature.title}</h3><p>{feature.text}</p></article>)}</div></div></section>
+      <section class="section story" id="como-funciona" aria-labelledby="story-title"><div class="wrap story-grid"><div class="story-copy"><span class="eyebrow">Tu liga también se vive online</span><h2 id="story-title">EL TORNEO<br />NO TERMINA<br /><em>EN LA CANCHA.</em></h2><p>Una página pública con la identidad de tu liga muestra equipos, tabla de posiciones, fixture y partidos. Como en Liga Los Amigos: la competencia tiene su propio lugar para que cualquiera pueda seguirla.</p><p>Por detrás, administradores, delegados y veedores gestionan la operación desde la app. Dos experiencias conectadas, un solo torneo.</p><a class="story-link" href={contactHref}>Quiero conocer la plataforma ↗</a></div><div class="pitch-card" aria-hidden="true"><div class="pitch-lines"></div><div class="pitch-message"><small>Gestión + vidriera pública</small><strong>Todos<br />en juego.</strong><p>Tu liga se organiza por dentro y se vive por fuera.</p></div></div></div></section>
+      <section class="section audience" id="para-quien" aria-labelledby="audience-title"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Hecho para tu liga</span><h2 id="audience-title">CADA ROL TIENE<br /><em>SU LUGAR.</em></h2></div><p>Una experiencia pensada para quienes organizan y para quienes viven cada fecha.</p></div><div class="audience-grid"><div class="audience-item"><span>01 /</span><h3>Organizadores</h3><p>Controlá la competencia, los partidos, los roles y la recaudación desde un mismo panel.</p></div><div class="audience-item"><span>02 /</span><h3>Equipos y delegados</h3><p>Administrá planteles, consultá carnets y seguí los cargos de tu equipo.</p></div><div class="audience-item"><span>03 /</span><h3>Veedores y público</h3><p>Registrá lo que pasa en cancha y compartí la emoción con fixture, posiciones y resultados públicos.</p></div></div></div></section>
+      <section class="final" id="contacto" aria-labelledby="contact-title"><div class="wrap"><img class="final-logo" src="/logo-x11pro.svg" width="280" height="111" alt="X11pro.net · Gestión de ligas" loading="lazy" /><span class="eyebrow">Es hora de jugar distinto</span><h2 id="contact-title">TU PRÓXIMA GRAN<br />TEMPORADA <em>EMPIEZA ACÁ.</em></h2><p>Una liga como la tuya merece una página propia. Contanos tu proyecto y descubrí X11PRO.</p><a class="button" href={contactHref}>Hablemos de tu liga <span aria-hidden="true">↗</span></a></div></section>
+    </main>
+    <footer><div class="wrap footer-inner"><div><a class="brand" href="#inicio" aria-label="X11pro.net, volver al inicio"><img src="/logo-x11pro.svg" width="168" height="67" alt="X11pro.net · Gestión de ligas" loading="lazy" /></a><p>© {new Date().getFullYear()} X11PRO. Hecho para vivir el fútbol.</p></div><div class="footer-links"><a href="#plataforma">Plataforma</a><a href="#para-quien">Para quién</a><a href={contactHref}>Contacto</a></div></div></footer>
+  </body>
+</html>
