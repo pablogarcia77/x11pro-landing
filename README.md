@@ -29,4 +29,4 @@ Todos los llamados a la acción abren un correo a `contacto@x11pro.net`. **Antes
 PUBLIC_CONTACT_EMAIL=ventas@tu-dominio.com npm run build
 ```
 
-El correo queda embebido en el HTML generado: cambiarlo requiere recompilar. Publicar el contenido de `dist/` en el servidor estático del dominio `www.x11pro.net`, configurar DNS y HTTPS para ese host y redirigir `x11pro.net` a `https://www.x11pro.net/` en el servidor. Este proyecto no configura DNS, TLS ni despliegue automático.
+El correo queda embebido en el HTML generado: cambiarlo requiere recompilar. En DietPi, Nginx sirve el contenido de `dist/` desde `/var/www/html/deporte/x11prolanding/` para `x11pro.net` y `www.x11pro.net` en HTTP. Para publicar ambos por HTTPS, DNS debe apuntar al origen público (o a un proxy como Cloudflare) y el certificado debe cubrir los dos hosts. El dominio raíz no puede usar una IP privada en DNS público. Este proyecto no configura DNS, TLS ni despliegue automático.
